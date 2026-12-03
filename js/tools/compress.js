@@ -70,6 +70,7 @@ export default {
     };
     let result = null;
     let resultView = null;
+    let decodedFull = null; // résultat décodé, pour suivre la résolution d'affichage (zoom)
     let compare = false;
     let job = 0;
     const nExif = exifCount(ws.exif);
@@ -180,6 +181,7 @@ export default {
         }
         const decoded = await blobToCanvas(out.blob);
         if (my !== job) return;
+        decodedFull = decoded;
         resultView = fitCanvas(decoded, Math.max(ws.view.width, ws.view.height));
         ws.requestRender();
       } catch (err) {
@@ -190,6 +192,8 @@ export default {
     }, 250);
 
     ws.drawBase = (c) => {
+      const side = Math.max(ws.view.width, ws.view.height);
+      if (decodedFull && resultView && Math.max(resultView.width, resultView.height) !== side) resultView = fitCanvas(decodedFull, side);
       const src = !compare && resultView ? resultView : ws.viewImage();
       c.drawImage(src, 0, 0, ws.view.width, ws.view.height);
     };

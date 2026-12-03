@@ -18,6 +18,10 @@ const els = {
   stage: $("#stage"),
   dropzone: $("#dropzone"),
   view: $("#view"),
+  viewport: $("#viewport"),
+  zoombar: $("#zoombar"),
+  zoomVal: $("#zoomVal"),
+  zoomFit: $("#zoomFit"),
   stageAlt: $("#stageAlt"),
   busy: $("#busy"),
   busyText: $("#busyText"),
@@ -188,6 +192,7 @@ function unmountCurrent() {
   mounted = false;
   ws.drawBase = null;
   ws.overlay = null;
+  ws.lightPreview = false;
   ws.setInteraction(null);
   els.stageAlt.innerHTML = "";
   els.stageAlt.className = "stage-alt";
@@ -199,7 +204,7 @@ function mountCurrent() {
   const tool = current;
   const single = tool.kind === "single";
   els.stageAlt.hidden = single;
-  els.view.hidden = !single || !ws.has();
+  els.viewport.hidden = els.zoombar.hidden = !single || !ws.has();
   els.dropzone.hidden = !single || ws.has();
   els.infobar.hidden = !single || !ws.has();
   updateInfo();
@@ -216,7 +221,7 @@ function mountCurrent() {
   try {
     tool.mount(els.body, ctx);
     mounted = true;
-    if (single) ws.render();
+    if (single) ws.refresh();
   } catch (err) {
     console.error(err);
     toast("Erreur dans l'outil : " + err.message, "error");
@@ -238,6 +243,41 @@ function updateInfo() {
   els.infoMeta.textContent = parts.join(" · ");
   $("#resetBtn").disabled = !ws.edits.length;
 }
+
+/* ---------- Zoom ---------- */
+
+const ZOOM_STEP = 1.25;
+
+function updateZoomUI() {
+  if (!ws.has()) return;
+  const pct = ws.zoom * 100;
+  els.zoomVal.textContent = (pct < 10 ? pct.toFixed(1) : Math.round(pct)) + " %";
+  els.zoomFit.setAttribute("aria-pressed", String(ws.fit));
+  $('[data-zoom="out"]', els.zoombar).disabled = ws.zoom <= ws.minZoom() + 1e-6;
+  $('[data-zoom="in"]', els.zoombar).disabled = ws.zoom >= ws.maxZoom() - 1e-6;
+}
+ws.addEventListener("zoom", updateZoomUI);
+
+const zoomActions = {
+  in: () => ws.zoomBy(ZOOM_STEP),
+  out: () => ws.zoomBy(1 / ZOOM_STEP),
+  fit: () => ws.fitToView(),
+  100: () => ws.actualSize(),
+};
+els.zoombar.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-zoom]");
+  if (b) zoomActions[b.dataset.zoom]();
+});
+
+// Raccourcis : + / − / 0 (ajuster) / 1 (100 %), hors champs de saisie
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || els.viewport.hidden || !ws.has()) return;
+  if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  const act = { "+": "in", "=": "in", "-": "out", _: "out", 0: "fit", 1: "100" }[e.key];
+  if (!act) return;
+  e.preventDefault();
+  zoomActions[act]();
+});
 
 /* ---------- Récents sur l'écran d'accueil ---------- */
 

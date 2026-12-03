@@ -29,6 +29,8 @@ Une seule page, sans serveur ni compte. Tout le travail est fait par ton navigat
 
 Les retouches s'enchaînent sur la même image ; le bouton **Original** revient à l'image de départ à tout moment.
 
+**Zoom et défilement.** À l'ouverture, l'image s'ajuste à la zone d'affichage (agrandie ou réduite). La barre en bas à droite permet de zoomer, dézoomer, revenir à 100 % ou réajuster. Raccourcis : `Ctrl`/`⌘` + molette ou pincement (zoom sous le curseur), `+` `−`, `0` (ajuster), `1` (100 %). Pour se déplacer : molette, barres de défilement, glisser l'image, ou `Espace` + glisser / clic molette quand un outil utilise la souris.
+
 ## Vie privée
 
 - Les images ne quittent jamais l'appareil : pas de serveur, pas de statistiques, pas de cookies.

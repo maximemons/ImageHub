@@ -171,15 +171,51 @@ small { color: var(--muted); }
   border: 1px solid var(--border);
   overflow: hidden;
 }
+/* Zone défilante : l'image y est centrée tant qu'elle est plus petite, et défile au-delà */
+.viewport {
+  position: absolute; inset: 0;
+  display: flex;
+  padding: 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y; /* le pincement est géré par l'appli */
+  scrollbar-gutter: auto;
+}
 .view {
   display: block;
-  max-width: calc(100% - 24px);
-  max-height: calc(100% - 24px);
-  width: auto; height: auto;
+  flex: none;
+  margin: auto; /* centrage sans rogner le haut/gauche quand ça déborde */
   box-shadow: 0 2px 14px rgba(0,0,0,.18);
   touch-action: auto;
 }
 .view.interactive { touch-action: none; }
+.view.pixelated { image-rendering: pixelated; }
+.viewport.can-pan { cursor: grab; }
+.viewport.pan-ready, .viewport.pan-ready * { cursor: grab !important; }
+.viewport.panning, .viewport.panning * { cursor: grabbing !important; user-select: none; }
+
+/* Barre de zoom */
+.zoombar {
+  position: absolute; right: 22px; bottom: 20px; z-index: 5;
+  display: flex; align-items: center; gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+.zb {
+  min-width: 32px; height: 32px; padding: 0 6px;
+  display: inline-grid; place-items: center;
+  border: 0; border-radius: 8px; background: transparent; cursor: pointer;
+  font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums;
+}
+.zb:hover { background: var(--surface-2); }
+.zb:disabled { opacity: .4; cursor: default; background: transparent; }
+.zb .ic { width: 17px; height: 17px; }
+.zb-val { min-width: 58px; }
+.zb[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.zb-sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
 .stage-alt { position: absolute; inset: 0; overflow: auto; padding: 16px; background: var(--bg); }
 .stage-alt.center { display: grid; place-items: center; }
 .stage-alt.checker { background: transparent; }
@@ -410,6 +446,8 @@ input[type="color"] { width: 44px; height: 38px; padding: 3px; border: 1px solid
   .nav-item .ic { width: 16px; height: 16px; }
   .stage-wrap { padding: 12px; }
   .stage { height: 52vh; min-height: 300px; flex: none; }
+  .viewport { padding: 12px; }
+  .zoombar { right: 12px; bottom: 12px; }
   .panel { border-left: 0; border-top: 1px solid var(--border); overflow: visible; }
   .panel-head { padding: 16px 16px 4px; }
   .panel-body { padding: 10px 16px calc(32px + env(safe-area-inset-bottom)); }

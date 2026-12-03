@@ -13,6 +13,7 @@ export default {
   kind: "single",
 
   mount(body, { ws, toast, busy, idle }) {
+    ws.lightPreview = true; // aperçu recalculé à chaque image : affichage gardé à 2048 px
     zones = [];
     let mode = "pixel";
     let shape = "rect";

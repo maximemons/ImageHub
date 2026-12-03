@@ -60,6 +60,7 @@ export default {
   kind: "single",
 
   mount(body, { ws, toast }) {
+    ws.lightPreview = true; // aperçu recalculé à chaque image : affichage gardé à 2048 px
     body.innerHTML = `
       <div class="grid2">
         <button class="btn" type="button" data-act="ccw">${icon("rotate-ccw")}<span>90° gauche</span></button>

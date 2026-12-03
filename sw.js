@@ -4,7 +4,7 @@
  *  - Le module de détourage (jsDelivr) et son modèle (staticimgly.com) sont gérés par le navigateur
  *    et par la bibliothèque elle-même : on ne les intercepte pas.
  */
-const VERSION = "imagehub-v1.0.0";
+const VERSION = "imagehub-v1.1.0";
 const SHELL = [
   "./",
   "css/style.css",

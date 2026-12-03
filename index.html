@@ -69,6 +69,9 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
     <symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.35-4.35" /> <path d="M11 8v6" /> <path d="M8 11h6" /></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.35-4.35" /> <path d="M8 11h6" /></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3" /> <path d="M21 8V5a2 2 0 0 0-2-2h-3" /> <path d="M3 16v3a2 2 0 0 0 2 2h3" /> <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></symbol>
     <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol>
   </svg>
 
@@ -105,7 +108,16 @@
             </div>
           </div>
         </div>
-        <canvas id="view" class="view" hidden></canvas>
+        <div class="viewport" id="viewport" hidden>
+          <canvas id="view" class="view"></canvas>
+        </div>
+        <div class="zoombar" id="zoombar" role="toolbar" aria-label="Zoom" hidden>
+          <button class="zb" type="button" data-zoom="out" title="Dézoomer (−)" aria-label="Dézoomer"><svg class="ic"><use href="#i-zoom-out"/></svg></button>
+          <button class="zb zb-val" type="button" data-zoom="100" id="zoomVal" title="Taille réelle, 100 % (1)">100 %</button>
+          <button class="zb" type="button" data-zoom="in" title="Zoomer (+)" aria-label="Zoomer"><svg class="ic"><use href="#i-zoom-in"/></svg></button>
+          <span class="zb-sep" aria-hidden="true"></span>
+          <button class="zb" type="button" data-zoom="fit" id="zoomFit" title="Ajuster à la fenêtre (0)" aria-label="Ajuster à la fenêtre"><svg class="ic"><use href="#i-maximize"/></svg></button>
+        </div>
         <div class="stage-alt" id="stageAlt" hidden></div>
         <div class="busy" id="busy" hidden>
           <div class="spinner" aria-hidden="true"></div>
